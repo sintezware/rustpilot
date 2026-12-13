@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RustPilot — Rust+ компаньон для Windows</title>
+  <meta name="description" content="RustPilot — неофициальный компаньон для Rust на Windows: автозахват серверов через Rust+, команда и игроки, Smart-электрика, рейд-алерты, чат-команды и Telegram-бот." />
+  <meta name="theme-color" content="#0a0c11" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="RustPilot — Rust+ компаньон для Windows" />
+  <meta property="og:description" content="Серверы, команда, электрика и Telegram в одном приложении. Автозахват через Rust+, рейд-алерты и команды прямо в игре." />
+  <meta property="og:image" content="assets/og.jpg" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-radar" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="4.5" opacity=".6" />
+      <path d="M12 12 18 6" />
+      <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3.5 19c.5-3.2 2.6-5.2 5.5-5.2s5 2 5.5 5.2" />
+      <path d="M16.2 5.5a3 3 0 0 1 0 5.8M17 13.8c2.1.3 3.4 2.1 3.7 4.7" />
+    </symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24">
+      <path d="M13.2 3 5.8 13.2h5.5L10.8 21l7.4-10.4h-5.5L13.2 3Z" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3.2 19 6v5.2c0 4.4-2.7 7.6-7 9.6-4.3-2-7-5.2-7-9.6V6l7-2.8Z" />
+      <path d="m8.8 12.2 2.1 2.1 4.3-4.4" />
+    </symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24">
+      <path d="m21 4-3.1 15.4c-.2 1-1 1.2-1.8.7l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.7 8.4-7.6c.4-.3-.1-.5-.6-.2L6.7 12.3 2.3 10.9c-1-.3-1-1 .2-1.4L19.7 3c.8-.3 1.5.1 1.3 1Z" />
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path d="M20.5 11.3c0 4.1-3.8 7.4-8.5 7.4-1 0-2-.2-2.9-.5L4 20l1.4-3.7a7 7 0 0 1-1.9-4.9C3.5 7.3 7.3 4 12 4s8.5 3.3 8.5 7.3Z" />
+      <path d="M8.5 11.4h.01M12 11.4h.01M15.5 11.4h.01" class="dots" />
+    </symbol>
+    <symbol id="i-track" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="m15.5 8.5-2.1 4.9-4.9 2.1 2.1-4.9 4.9-2.1Z" />
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 19h14" />
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path d="M12 2.7a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.2 1.1 2.8.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.2 9.2 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.8-2.4 4.6-4.6 4.9.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.7Z" fill="currentColor" stroke="none" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.4 4.4L19 7.5" />
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="M12 4 21 20H3L12 4Z" />
+      <path d="M12 9v5m0 3h.01" />
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14m-5-5 5 5-5 5" />
+    </symbol>
+  </svg>
+
+  <div class="site-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="RustPilot — на главную">
+        <img class="brand-icon" src="assets/app-icon.png" alt="" width="34" height="34" />
+        <span class="brand-name">RUST<span>PILOT</span></span>
+        <span class="brand-tag">COMPANION CONTROL</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#screenshots">Интерфейс</a>
+        <a href="#download">Скачать</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-download" href="#download">
+        <svg class="icon"><use href="#i-download"></use></svg>
+        <span>Скачать</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> Rust+ companion для Windows</div>
+          <h1>Твой сервер,<br />команда и база.<br /><span>В одном окне.</span></h1>
+          <p class="hero-lead">
+            RustPilot подключается к Rust+ Relay, следит за онлайном, электрикой и рейдами,
+            отвечает на команды в чате и отправляет уведомления в Telegram.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" id="download-primary" href="#download">
+              <svg class="icon"><use href="#i-download"></use></svg>
+              <span>Скачать RustPilot</span>
+              <span class="btn-version" data-release-version>v1.1.0</span>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#features">Что внутри</a>
+          </div>
+          <div class="hero-meta">
+            <span>Windows 10/11 · x64</span>
+            <span class="meta-dot"></span>
+            <span data-release-size>~128 МБ</span>
+            <span class="meta-dot"></span>
+            <span>Бесплатно</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="app-frame">
+            <div class="app-frame-bar">
+              <span class="frame-dot"></span><span class="frame-dot"></span><span class="frame-dot"></span>
+              <span class="frame-title">RustPilot · Обзор</span>
+            </div>
+            <img src="assets/overview.webp" alt="Главный экран RustPilot с онлайном, графиком населения и лентой событий" width="1440" height="920" />
+          </div>
+          <div class="float-card float-raid">
+            <span class="float-icon float-icon-red"><svg class="icon"><use href="#i-alert"></use></svg></span>
+            <span><b>RAID ALERT</b><small>Smart Alarm · сейсмический датчик</small></span>
+          </div>
+          <div class="float-card float-telegram">
+            <span class="float-icon float-icon-green"><svg class="icon"><use href="#i-telegram"></use></svg></span>
+            <span><b>TELEGRAM</b><small>Уведомление отправлено</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tech-strip">
+      <div class="container tech-strip-inner">
+        <span><i></i>Rust+ Relay</span>
+        <span><i></i>Smart Alarm &amp; Switch</span>
+        <span><i></i>Telegram Bot API</span>
+        <span><i></i>Team Tracker</span>
+        <span><i></i>Windows 10/11 x64</span>
+      </div>
+    </div>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Возможности</div>
+          <h2>Всё, что нужно для спокойной игры</h2>
+          <p>Никаких десятков вкладок и ручного обновления. RustPilot собирает данные сам и показывает только важное.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-icon"><svg class="icon"><use href="#i-radar"></use></svg></span><span class="feature-tag">RUST+</span></div>
+            <h3>Автозахват серверов</h3>
+            <p>Вход через Steam, Pair with Server в Rust+ — и сервер уже в приложении. Relay ID, player token и подключение подтягиваются автоматически.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-icon"><svg class="icon"><use href="#i-users"></use></svg></span><span class="feature-tag">КОМАНДА</span></div>
+            <h3>Онлайн и состав тимы</h3>
+            <p>Кто зашёл, кто вышел, кто погиб и сколько времени провёл в игре. График населения и статусы участников всегда перед глазами.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-icon"><svg class="icon"><use href="#i-bolt"></use></svg></span><span class="feature-tag">SMART</span></div>
+            <h3>Электрика и рейды</h3>
+            <p>Smart Alarm, Smart Switch и Storage Monitor в отдельной вкладке. Включай питание из приложения и получай сигнал рейда через сейсмический датчик.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-icon"><svg class="icon"><use href="#i-telegram"></use></svg></span><span class="feature-tag">TELEGRAM</span></div>
+            <h3>Уведомления в телефон</h3>
+            <p>Серверы, игроки, таймеры, Smart-устройства и рейды приходят в Telegram. Рейд-алерты отправляются тремя быстрыми сообщениями даже в тихом режиме.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-icon"><svg class="icon"><use href="#i-chat"></use></svg></span><span class="feature-tag">ЧАТ</span></div>
+            <h3>Команды и таймеры</h3>
+            <p><code>!pop</code>, <code>!time</code>, <code>!timer 10m</code>, <code>!timers</code>, <code>!wipe</code> и собственные команды для Smart Switch — прямо в игровом чате.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-top"><span class="feature-icon"><svg class="icon"><use href="#i-track"></use></svg></span><span class="feature-tag">ТРЕКЕР</span></div>
+            <h3>Игроки под наблюдением</h3>
+            <p>Добавляй игроков по Steam ID, смотри сервер, часы, K/D и баны. Группы создаются вручную — без навязанных списков.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container showcase">
+        <div class="showcase-visual">
+          <button class="shot shot-large" type="button" data-full="assets/electrics.webp" data-caption="Электрика · Smart Alarm, Smart Switch и монитор хранилища">
+            <img src="assets/electrics.webp" alt="Вкладка Электрика со Smart Alarm и Smart Switch" loading="lazy" width="1440" height="920" />
+            <span class="shot-zoom">Открыть</span>
+          </button>
+        </div>
+        <div class="showcase-copy">
+          <div class="eyebrow">Электрика без догадок</div>
+          <h2>База под присмотром</h2>
+          <p class="section-lead">Отдельная вкладка для охраны и питания. Устройства сгруппированы, состояние обновляется в реальном времени, а каждое действие попадает в ленту активности.</p>
+          <ul class="check-list">
+            <li><span class="check"><svg class="icon"><use href="#i-check"></use></svg></span>Smart Alarm с отдельным переключателем уведомлений</li>
+            <li><span class="check"><svg class="icon"><use href="#i-check"></use></svg></span>Включение и выключение Smart Switch из приложения</li>
+            <li><span class="check"><svg class="icon"><use href="#i-check"></use></svg></span>Своя команда для выключателя в чате и Telegram</li>
+            <li><span class="check"><svg class="icon"><use href="#i-check"></use></svg></span>Монитор хранилища: занятые слоты и содержимое</li>
+          </ul>
+          <div class="command-row" aria-label="Примеры команд">
+            <code>!ворота</code><code>!печи вкл</code><code>!печи выкл</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Интерфейс</div>
+          <h2>Посмотри изнутри</h2>
+          <p>Тёмная панель без визуального шума. Всё важное — на расстоянии одного взгляда.</p>
+        </div>
+        <div class="shots-grid">
+          <button class="shot" type="button" data-full="assets/players.webp" data-caption="Игроки · статусы команды и сессии">
+            <img src="assets/players.webp" alt="Вкладка Игроки с составом команды" loading="lazy" width="1440" height="920" />
+            <span class="shot-caption"><b>Игроки</b><small>Статусы команды и сессии</small></span>
+          </button>
+          <button class="shot" type="button" data-full="assets/telegram.webp" data-caption="Telegram · уведомления и команды бота">
+            <img src="assets/telegram.webp" alt="Вкладка Telegram с настройками бота и уведомлений" loading="lazy" width="1440" height="920" />
+            <span class="shot-caption"><b>Telegram</b><small>Уведомления и команды бота</small></span>
+          </button>
+          <button class="shot" type="button" data-full="assets/chat.webp" data-caption="Чат команды · сообщения и команды RustPilot">
+            <img src="assets/chat.webp" alt="Вкладка чата команды с сообщениями" loading="lazy" width="1440" height="920" />
+            <span class="shot-caption"><b>Чат команды</b><small>Сообщения и команды RustPilot</small></span>
+          </button>
+          <button class="shot" type="button" data-full="assets/settings.webp" data-caption="Настройки · только важное">
+            <img src="assets/settings.webp" alt="Вкладка Настройки с подключением, командами и интерфейсом" loading="lazy" width="1440" height="920" />
+            <span class="shot-caption"><b>Настройки</b><small>Только важное</small></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-download" id="download">
+      <div class="container">
+        <div class="download-card">
+          <div class="download-copy">
+            <div class="eyebrow">Загрузка</div>
+            <h2>Готов к подключению</h2>
+            <p>Установщик для Windows 10 и 11 x64. Скачивание и обновления — через GitHub Releases.</p>
+            <div class="release-badge-row">
+              <span class="release-badge">Последняя версия <b data-release-version>v1.1.0</b></span>
+              <span class="release-status" id="release-status"><span class="status-dot"></span><span>Проверяем GitHub</span></span>
+            </div>
+            <dl class="download-meta">
+              <div><dt>Размер</dt><dd data-release-size>~128 МБ</dd></div>
+              <div><dt>Обновлено</dt><dd data-release-date>—</dd></div>
+              <div><dt>Платформа</dt><dd>Windows 10/11 x64</dd></div>
+              <div><dt>Цена</dt><dd>Бесплатно</dd></div>
+            </dl>
+            <div class="download-actions">
+              <a class="btn btn-primary btn-lg" id="download-secondary" href="#">
+                <svg class="icon"><use href="#i-download"></use></svg>
+                <span>Скачать установщик</span>
+              </a>
+              <a class="btn btn-ghost" id="release-link" href="#" target="_blank" rel="noopener">
+                <svg class="icon"><use href="#i-github"></use></svg>
+                <span>Все релизы</span>
+              </a>
+            </div>
+            <p class="download-note">Установщик пока не подписан сертификатом: Windows SmartScreen может показать предупреждение. Нажми «Подробнее» → «Выполнить в любом случае».</p>
+          </div>
+          <aside class="release-notes-card">
+            <div class="release-notes-head">
+              <span class="release-notes-icon"><svg class="icon"><use href="#i-radar"></use></svg></span>
+              <div><b>Что нового</b><span id="release-name">RustPilot 1.1.0</span></div>
+            </div>
+            <div class="release-notes" id="release-notes">
+              <ul>
+                <li>Управление Smart Switch из приложения и командами.</li>
+                <li>Привязка собственной команды к выключателю.</li>
+                <li>Обновлённая вкладка «Электрика» и компактные настройки.</li>
+              </ul>
+            </div>
+            <a class="release-notes-link" id="release-notes-link" href="#" target="_blank" rel="noopener">
+              <span>Открыть релиз на GitHub</span>
+              <svg class="icon"><use href="#i-arrow"></use></svg>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Установка</div>
+          <h2>Три шага до контроля</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">01</span>
+            <h3>Скачай установщик</h3>
+            <p>Кнопка выше ведёт на последний релиз в GitHub Releases. Сохрани <code>RustPilot-Setup-*.exe</code>.</p>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <h3>Установи и запусти</h3>
+            <p>Выбери папку, заверши мастер и запусти RustPilot с рабочего стола или из меню «Пуск».</p>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <h3>Подключи Rust+</h3>
+            <p>Войди через Steam, зайди в Rust и нажми <b>Pair with Server</b> в меню Rust+. Сервер появится автоматически.</p>
+          </div>
+        </div>
+        <div class="callout callout-warn">
+          <span class="callout-icon"><svg class="icon"><use href="#i-alert"></use></svg></span>
+          <div><b>Windows SmartScreen</b><p>Приложение без цифровой подписи. Это нормально для небольших независимых проектов — проверяй, что установщик скачан из официального GitHub Releases.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div class="section-head faq-head">
+          <div class="eyebrow">FAQ</div>
+          <h2>Коротко о главном</h2>
+          <p>Если ответа нет — открой issue в GitHub.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Уведомления работают, если ПК выключен?</summary>
+            <p>Нет. RustPilot — настольное приложение: Rust+ Relay, Telegram-бот и таймеры работают, пока оно запущено. Окно можно свернуть в трей, но компьютер не должен уходить в сон. Полностью серверный режим пока не подключён.</p>
+          </details>
+          <details>
+            <summary>Это бесплатно?</summary>
+            <p>Да. Скачивание, обновления и основные функции бесплатны. Подписки и скрытых платежей нет.</p>
+          </details>
+          <details>
+            <summary>Почему Windows предупреждает об установщике?</summary>
+            <p>Установщик не подписан платным сертификатом. SmartScreen показывает предупреждение для новых приложений. Скачивай файл только из официального GitHub Releases и проверяй имя репозитория.</p>
+          </details>
+          <details>
+            <summary>Куда сохраняются данные?</summary>
+            <p>Локально в <code>%APPDATA%\RustPilot</code>. Токены Telegram и Rust+ шифруются средствами Windows DPAPI и не отправляются на сторонние серверы.</p>
+          </details>
+          <details>
+            <summary>Как работают обновления?</summary>
+            <p>Новые версии публикуются в GitHub Releases. Кнопка на сайте всегда ведёт на последний релиз, а приложение можно обновить поверх старой версии — серверы и настройки сохраняются.</p>
+          </details>
+          <details>
+            <summary>Поддерживается новый Rust+ 2026?</summary>
+            <p>Да. RustPilot работает через Relay ID и <code>wss://companion-rust.facepunch.com</code>. Старый режим с IP и портом оставлен только для совместимости.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/app-icon.png" alt="" width="30" height="30" />
+        <div><b>RustPilot</b><span>Rust+ companion control center</span></div>
+      </div>
+      <p class="footer-note">Неофициальный компаньон для Rust. Не связан с Facepunch Studios.</p>
+      <div class="footer-links">
+        <a id="footer-repo" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"></use></svg><span>GitHub</span></a>
+        <a href="#download">Скачать</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> RustPilot</span>
+      <span>Сделано для Rust · Windows 10/11 x64</span>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox-close" type="button" aria-label="Закрыть">×</button>
+    <img id="lightbox-image" src="" alt="" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
