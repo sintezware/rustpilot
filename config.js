@@ -10,8 +10,8 @@ window.RUSTPILOT_SITE = {
   repo: 'rustpilot',
   releaseRepo: '',
   fallbackVersion: '1.1.0',
-  fallbackSize: 128168169,
-  fallbackDate: '',
+  fallbackSize: 128191980,
+  fallbackDate: '2026-12-13T10:21:16Z',
   downloadUrl: '',
   notes: [
     'Управление Smart Switch из приложения и командами.',
