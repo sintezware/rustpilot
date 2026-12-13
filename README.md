@@ -2,6 +2,9 @@
 
 Лендинг и страница загрузки RustPilot для Windows.
 
+**Сайт:** https://sintezware.github.io/rustpilot/
+**Релизы:** https://github.com/sintezware/rustpilot/releases
+
 Сайт статический: после публикации он сам запрашивает последний релиз через GitHub API и подставляет версию, размер установщика, дату и список изменений.
 
 - `index.html` — страница.
