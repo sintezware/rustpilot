@@ -252,6 +252,11 @@
         headers: { Accept: 'application/vnd.github+json' },
         signal: controller.signal,
       });
+      if (response.status === 404) {
+        setStatus('Релиз готовится', '');
+        setDownload(releasesUrl, 'Открыть Releases');
+        return;
+      }
       if (!response.ok) throw new Error(`GitHub API ${response.status}`);
       const data = await response.json();
       writeCache(data);
