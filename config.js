@@ -9,7 +9,7 @@ window.RUSTPILOT_SITE = {
   owner: 'sintezware',
   repo: 'rustpilot',
   releaseRepo: '',
-  fallbackVersion: '1.2.3',
+  fallbackVersion: '1.2.4',
   fallbackSize: 128471075,
   fallbackDate: '2026-12-14T10:06:21Z',
   downloadUrl: '',
