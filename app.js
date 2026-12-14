@@ -5,9 +5,9 @@
     owner: '',
     repo: 'RustPilot',
     releaseRepo: '',
-    fallbackVersion: '1.1.0',
-    fallbackSize: 128191980,
-    fallbackDate: '2026-12-13T10:21:16Z',
+    fallbackVersion: '1.2.0',
+    fallbackSize: 128209074,
+    fallbackDate: '2026-12-14T09:13:11Z',
     downloadUrl: '',
     notes: [
       'Управление Smart Switch из приложения и командами.',
